@@ -1,0 +1,15 @@
+{
+  "name": "shelter-blog",
+  "private": true,
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "setup": "npm --prefix lab ci && npm --prefix studio ci",
+    "build": "node lab/build.cjs && npm --prefix studio run build",
+    "prestudio": "node -e \"if(!require('node:fs').existsSync('lab/index.html'))require('node:child_process').execFileSync(process.execPath,['lab/build.cjs'],{stdio:'inherit'})\"",
+    "studio": "node studio/server.mjs",
+    "start": "npm run studio",
+    "test": "npm --prefix studio test",
+    "test:ui": "npm --prefix studio run check:ui",
+    "test:room": "cd lab && node visit-check.cjs && node passage-check.cjs && node dialogue-check.cjs && node curtain-check.cjs && node startup-check.cjs && node resume-check.cjs"
+  }
+}

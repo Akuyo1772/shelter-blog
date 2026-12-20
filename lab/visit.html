@@ -1,0 +1,18 @@
+<main id="gate">
+ <div class="entry">
+ <div class="mark"><svg width="48" height="40" viewBox="0 0 48 40" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 33h42M23 6l-8 12h4l-8 10h24l-8-10h4zM23 28v5M37 13v10m-5-5h10"/></svg> 森林疗养院　 /　探视登记</div>
+ <h2>末日前庇护所</h2><div class="en">SHELTER BEFORE THE END</div>
+ <div class="until">距离末日 <span>2027　.　10　.　30</span></div>
+ <div class="digits"><strong id="days"></strong> 天 <time></time></div>
+ <div class="actions"><button id="visit">探　望　<span>⟶</span></button><button id="direct">直接阅读 ↗</button></div>
+ <p id="error" role="status"></p></div>
+</main>
+<div id="tools"><button id="exit">院外</button><button id="sound">收音机</button><button id="quiet" title="H · 再次按 H 或轻点空白处恢复">隐藏界面</button></div>
+<output id="notice"></output>
+<button id="skip" hidden>跳过　›</button>
+<button id="chat" hidden>和悠悠说话</button>
+<dialog id="talk" aria-label="和悠悠说话">
+ <div class="bar"><b>悠悠</b><button id="repeat">重听</button><button id="mute">语音</button><input id="volume" type="range" min="0" max="100" aria-label="语音音量"><button id="auto">自动</button><button id="log">记录</button><button id="bye">结束</button></div>
+ <div id="say" aria-live="polite"><div id="zh"></div><div id="ja" lang="ja"></div></div>
+ <div id="answers"></div><div id="history" hidden></div>
+</dialog>

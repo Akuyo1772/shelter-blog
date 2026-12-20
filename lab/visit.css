@@ -1,0 +1,146 @@
+#gate{--poster:url(GATE_WIDE);position:fixed;inset:0;z-index:4;background:linear-gradient(90deg,#102432b8,transparent 58%),linear-gradient(0deg,#0f202e52,transparent 37%),var(--poster) center/cover;color:#fff9ea;display:flex;align-items:center;overflow:auto;transition:opacity .55s}
+@media(max-aspect-ratio:4/5){#gate{--poster:url(GATE_TALL)}}
+#gate[hidden]{display:none}
+#gate.leaving{opacity:0;pointer-events:none}
+.entry{margin:auto 0 auto 7vw;padding:44px 0;text-shadow:0 2px 8px #16263770}
+.entry h2{font:600 clamp(40px,5vw,108px)/1.48 "Songti SC",STSong,serif;letter-spacing:.08em;margin:16px 0 0}
+.mark,.en,.until{letter-spacing:.22em;font:12px system-ui;letter-spacing:.22em}
+.mark{display:flex;align-items:center;gap:14px;color:#f2daac}
+.en{font:12px Georgia;letter-spacing:.31em}
+.until{margin:10vh 0 8px;display:flex;align-items:center;gap:20px;color:#f3dfbd}
+.until span{font:11px Georgia;letter-spacing:.1em}
+.digits{font-family:serif;font-size:14px}
+.digits strong,time{font:normal 48px Georgia;font-variant-numeric:tabular-nums}
+time{font-size:30px;margin-left:14px;letter-spacing:.05em}
+.actions{margin-top:36px;display:flex;gap:15px}
+#visit{position:relative;border-radius:0;background:linear-gradient(115deg,#f5efe0 73%,#adc5bd 73%);color:#233a43;clip-path:polygon(6% 0,100% 0,94% 100%,0 100%);width:210px;text-align:left;padding:15px 32px;font-size:19px;letter-spacing:.15em;font-weight:600;transition:translate .25s}
+#visit span{float:right}#visit:hover{translate:6px;background:#ecd09e}
+#direct{color:#fff;padding:10px 0;border-bottom:1px solid #ffffff80;border-radius:0;font-size:14px}#direct:hover{background:transparent;color:#edd19b}
+#tools{position:fixed;right:3vw;top:4vh;z-index:2;background:#f8f4e7ed;border-radius:3px;box-shadow:0 2px 10px #18252a23;transform:skew(-5deg)}
+#tools button{font-size:13px;padding:11px 14px}
+#help{display:none}#notice{position:fixed;z-index:2;bottom:18vh;left:50%;transform:translateX(-50%);background:#243a42ed;color:#fff7ea;padding:12px 24px;border-left:3px solid #dac08a;pointer-events:none;max-width:90vw;white-space:nowrap}
+#notice:empty{display:none}
+body.quiet :is(header,nav,#tools,#tip,#read,#controls,#notice){display:none}
+nav{border-bottom:2px solid #c0a67a}
+header{box-shadow:0 3px 16px #0002}
+dialog{max-height:82dvh;line-height:1.6}
+dialog input{font:inherit;background:#fff9;color:inherit;width:100%;padding:12px;border:1px solid #96887570;border-radius:3px}
+dialog .item{text-align:left;width:100%;padding:14px;background:transparent;border-bottom:1px solid #75664736;border-radius:0}
+.item span{font-size:12px;display:block;color:#526969;margin-bottom:4px}
+dialog h2{font:600 26px 'Songti SC',serif;padding-right:70px}
+dialog .filters button{display:inline-block;margin-right:7px;font-size:13px;padding:6px 10px}
+dialog article img{max-width:100%}
+.story .story-cover{display:block;width:100%;max-height:44vh;object-fit:cover;margin:32px auto 0}
+@media(max-width:830px){#tools{top:14vh}#tools button{padding:8px}#gate{background-position:65% center}#gate:before{content:'';position:fixed;inset:0;background:#14253752;pointer-events:none}.entry{position:relative}.actions{gap:8px}#visit{width:176px}#notice{font-size:12px;bottom:26vh}header{padding:7px 14px}h1{font-size:17px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(max-width:830px){#tools{top:auto;bottom:13vh}#controls{bottom:13vh;left:3vw}#tools button,#controls button{padding:9px 7px;font-size:12px}#notice{max-width:94vw;white-space:normal;width:max-content}}
+@media(max-height:500px){#tools,#controls{bottom:auto;top:23vh}#controls{left:3vw}.entry{padding:16px 0}.until,.actions{margin-top:14px}}
+
+/* The page grows out of the leaf under the last one to turn. */
+body.taking :is(header,nav,#tools,#tip,#read,#controls,#notice){display:none}
+#skip{position:fixed;inset:0;z-index:5;width:100%;height:100%;text-align:right;color:transparent;background:transparent;border:0;outline:none}
+#skip::after{content:'跳过　›';position:absolute;right:4vw;bottom:5vh;background:#1f363aac;color:#fff8dd;border:1px solid #e7dfc454;padding:7px 15px;border-radius:2px;font-size:13px}
+#skip:focus-visible::after{outline:2px solid #f1dcb7}
+dialog:is(.story,.catalogue){
+ --ink:#293f3c;--brass:#8d6438;--rule:#9f885b54;
+ background-color:#f8f3e8;
+ background-image:linear-gradient(90deg,#8352210b,transparent 5%,transparent 96%,#7048260c),
+ repeating-linear-gradient(9deg,#703f1f03 0 1px,transparent 1px 4px);
+ color:var(--ink);width:100%;height:100%;max-width:none;max-height:none;margin:0;
+ border-radius:0;padding:0;overscroll-behavior:contain;scrollbar-color:#b19e7e #f2ecde;
+}
+dialog:is(.story,.catalogue)::backdrop{background:transparent;backdrop-filter:none}
+dialog.turning{will-change:transform,opacity;overflow:hidden}
+dialog.turning.onpaper{background:transparent}
+dialog.turning #close{visibility:hidden}
+dialog:is(.story,.catalogue) section{width:min(690px,86%);margin:0 auto;padding:clamp(70px,10vh,132px) 0 8vh}
+dialog:is(.story,.catalogue) #close{position:sticky;top:26px;z-index:2;margin:0 3.4vw 0 0;padding:9px 16px;line-height:1.4;font-size:14px;color:#3e5048;background:#f8f3e8f5;border:1px solid var(--rule);border-radius:1px;float:right}
+dialog:is(.story,.catalogue) button:hover{background:#eadfc7}
+dialog:is(.story,.catalogue) #close:hover{background:#ede2cd}
+dialog:is(.story,.catalogue) :focus-visible{outline:2px solid #96652f;outline-offset:3px}
+dialog:is(.story,.catalogue) section>h2{font:600 clamp(27px,3vw,40px)/1.5 "Songti SC",STSong,serif;text-align:center;letter-spacing:.07em;margin:14px 0;padding:0;text-wrap:balance;overflow-wrap:anywhere}
+.imprint,.byline{text-align:center;color:var(--brass);font:14px/1.5 Georgia,"Songti SC",serif;letter-spacing:.12em}
+.imprint{font-weight:600;font-size:13px}
+.imprint:before,.imprint:after{content:'';display:inline-block;width:36px;border-top:1px solid var(--rule);vertical-align:middle;margin:0 14px}
+.byline{font-size:14px;color:#776b58}
+.story article{margin:clamp(30px,6vh,66px) 0 42px;border-top:1px solid var(--rule);padding-top:6px;overflow-wrap:anywhere;color:#353631;font:19px/2.02 "Songti SC",STSong,serif;letter-spacing:.035em}
+.story article :is(h1,h2,h3,h4){color:var(--ink);font:600 1.23em/1.65 "Songti SC",STSong,serif;letter-spacing:.05em;margin:1.5em 0 .5em;padding:0}
+.story article h2:before{content:'';display:inline-block;width:5px;height:.8em;margin-right:14px;background:#ab814a;transform:skew(-9deg)}
+.story article p{margin:.5em 0 1em}
+.story article a{color:#28635d;text-underline-offset:.22em}
+.story article blockquote{border-left:3px solid var(--rule);margin:1em 0;padding-left:1.5em;color:#70624e}
+.story article pre{color:#ebe0c6;background:#263d3f;border-left:4px solid #b3945f;font:15px/1.9 ui-monospace,monospace;letter-spacing:0;padding:18px 22px;border-radius:2px}
+.story article :not(pre)>code{font-size:.89em;background:#eae4d7;padding:2px 4px}
+.story article .katex-display{display:block;overflow-x:auto;padding:.45em 0}
+.story article math{font-size:1.08em;letter-spacing:normal}
+.story article pre :is(.hljs-keyword,.hljs-built_in,.hljs-title){color:#abdcd4}
+.story article pre :is(.hljs-string,.hljs-number,.hljs-literal){color:#efb484}
+.story article pre .hljs-comment{color:#abc1ae;font-style:italic}
+.story article table{display:block;overflow:auto;border-collapse:collapse}
+.story article :is(td,th){border:1px solid var(--rule);padding:.35em .8em}
+.story .back{background:transparent;margin:24px auto 0;border-top:1px solid var(--rule);font-size:15px;color:#725233;border-radius:0;padding:16px 24px}
+.catalogue section>h2:before{content:'林 间 手 记';display:block;font-size:14px;color:var(--brass);margin-bottom:10px}
+.catalogue input{margin:22px 0 4px;background:#fffcf5b0;border-color:var(--rule)}
+.catalogue .filters{display:flex;flex-wrap:wrap;margin:0 0 16px}
+.catalogue .filters button:not(.active){background:#e9e3d4}
+.catalogue .item{font:600 22px/1.6 "Songti SC",STSong,serif;margin:0;padding:18px 12px;overflow-wrap:anywhere;white-space:normal}
+.catalogue .item small{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font:15px/1.75 "Songti SC",STSong,serif;margin-top:4px;color:#586054}
+.catalogue .item span{font:14px/1.6 Georgia,"PingFang SC",sans-serif;letter-spacing:.06em;color:#856135}
+@media(max-width:730px){
+ dialog:is(.story,.catalogue) section{width:88%;padding-top:74px}
+ dialog:is(.story,.catalogue) #close{font-size:13px;top:12px;margin-right:4vw}
+ .story article{font-size:17.5px;line-height:1.96}
+ .story article pre{font-size:13px;padding:14px}
+ .catalogue .item{font-size:19px;padding:14px 5px}
+ .catalogue .item span{font-size:12px}
+}
+
+/* The WebGL canvas is shared by the courtyard, the ward and the book. */
+body:has(#gate:not([hidden])) :is(header,nav,#read,#controls,#notice,#tools,#tip){visibility:hidden}
+#gate.live{background:linear-gradient(90deg,#102432b8,transparent 58%),linear-gradient(0deg,#0f202e52,transparent 37%)}
+#gate.live .entry{transition:opacity .42s,transform .6s}
+#gate.walking .entry{opacity:0;transform:translateX(-2.6vw)}
+#gate.walking{background:linear-gradient(90deg,#10243250,transparent 58%)}
+#gate.walking::after{content:'';position:fixed;inset:0;background:#172329;opacity:var(--closing,0);pointer-events:none}
+#chat{position:fixed;right:4vw;bottom:calc(5vh + 54px);background:#294651ef;color:#fff6df;border-left:3px solid #dbb97c;box-shadow:0 3px 12px #142b3740}
+body:is(.quiet,.talking) #chat,body.talking :is(header,nav,#tools,#read,#controls,#tip,#notice),body:has(#gate:not([hidden])) #chat{display:none}
+#talk{position:fixed;inset:auto 0 4vh;margin:auto;width:min(760px,94vw);max-width:none;max-height:55dvh;padding:14px 24px 18px;border-radius:3px;border-top:3px solid #c5a469;background:linear-gradient(123deg,#fff9eefa,#eee8dafa);box-shadow:0 12px 48px #18212b50}
+#talk::backdrop{background:linear-gradient(transparent 49%,#10233250);backdrop-filter:none}
+#talk .bar,#answers{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+#talk .bar{border-bottom:1px solid #bead8d75;padding-bottom:8px}
+#talk b{margin-right:auto;font:600 21px "Songti SC",serif;letter-spacing:.18em}
+#talk button{margin:0;padding:6px 10px;background:transparent;font-size:14px}
+#talk button:hover,#talk button[aria-pressed=true]{background:#d6dfd8}
+#volume{width:65px;padding:0;accent-color:#385855}
+#say{padding:13px 0 16px}
+#zh{font:600 21px/1.6 "Songti SC",serif}
+#ja{font-size:14px;color:#725c4c;margin-top:4px}
+#answers{justify-content:flex-end}
+#answers button{background:#305158;color:#fff7e8;padding:8px 16px}
+#answers button:hover{background:#517069}
+#history{overflow:auto;max-height:29vh;white-space:pre-line;padding-top:10px;line-height:1.8}
+@media(max-width:830px){#chat{top:calc(4vh + 50px);bottom:auto;padding:8px 12px;font-size:13px}#talk{padding:12px;bottom:2vh}#talk button{font-size:12px;padding:6px}#talk b{font-size:17px}#volume{width:46px}#zh{font-size:18px}#ja{font-size:13px}#answers button{padding:8px 10px}}
+@media(max-height:500px){#chat{top:auto;bottom:20vh}#talk{max-height:62dvh;bottom:1vh;padding:6px 14px}#say{padding:4px 0}}
+#answers[hidden]{display:none}
+#chat:not(:focus){position:fixed;clip-path:inset(50%);width:1px;height:1px;padding:0;overflow:hidden;pointer-events:none}
+@media(max-width:1190px){#controls{bottom:15vh}}
+@media(max-width:830px){#controls{top:auto;bottom:20vh}#tools{top:auto;bottom:13vh}}
+@media(max-height:500px){#controls,#tools{top:26vh;bottom:auto}}
+
+/* Native selectors stay keyboard-accessible and follow the existing toolbars. */
+.quality{display:inline-flex;align-items:center;gap:5px;font:13px system-ui;white-space:nowrap;padding:0 10px;color:#334d52}
+.quality select{font:inherit;cursor:pointer;border:none;border-radius:3px;background:transparent;color:inherit;padding:5px 0}
+.quality:focus-within{outline:2px solid #b88d53;outline-offset:-2px}
+.quality option{color:#263d42;background:#faf6ea}
+#tools .quality{border-left:1px solid #253e4833}
+#gate .quality{position:fixed;right:3vw;top:4vh;color:#fff9ea;background:#152a38a8;border:1px solid #f1e6cf52;border-radius:3px;z-index:1;padding:3px 10px}
+#gate:is(.walking,.leaving) .quality{visibility:hidden}
+@media(max-width:830px){.quality{font-size:12px;gap:3px;padding:0 6px}#gate .quality{right:5vw;top:3vh;padding:1px 7px}}
+@media(max-height:500px){#gate .quality{top:2vh;right:2vw;padding:0 6px}}
+
+/* Returning visitors see the chair from the first paint. Only the reader
+   is interactive until the actual camera and click targets are ready. */
+body.arriving :is(header,nav,#tools,#tip,#controls,#chat){display:none}
+body.arriving::before{content:"";position:fixed;inset:0;background:#85797a url(SEAT_WIDE) 62% center/cover;z-index:1;cursor:progress}
+body.arriving #read{z-index:2}
+@media(max-aspect-ratio:4/5){body.arriving::before{background-image:url(SEAT_TALL);background-position:center}}

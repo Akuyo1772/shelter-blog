@@ -1,0 +1,30 @@
+const assert=require('assert/strict')
+require('./headless.cjs')(async({load,evaluate,call})=>{
+ await load('index.html','3')
+ const click=id=>evaluate('document.querySelector("'+id+'").click()')
+ const answer=n=>click('#answers button:nth-child('+n+')')
+ const shot=async name=>{
+  if(process.env.OUT)require('fs').writeFileSync(process.env.OUT+'/'+name+'.png',Buffer.from((await call('Page.captureScreenshot',{format:'png'})).data,'base64'))
+ }
+ await call('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'no-preference'}]})
+ await call('Runtime.evaluate',{expression:'document.querySelector("#chat").click()',userGesture:true})
+ await evaluate('new Promise(r=>setTimeout(r,1550))')
+ assert(await evaluate('document.querySelector("#talk").open'))
+ await shot('talk')
+ await click('#mute');await click('#repeat')
+ await answer(1);await answer(1);await answer(1);await answer(2);await answer(1);await answer(1)
+ assert(await evaluate('document.querySelector("#zh").textContent===cues[10][1]'))
+ await click('#log');await click('#log');await answer(1)
+ await call('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'}]})
+ for(const n of [2,3]){
+  await click('#chat');await answer(n)
+  assert(await evaluate('document.querySelector("#zh").textContent===cues['+(n+1)+'][1]'))
+  if(n===3)await answer(1)
+  await answer(1);await answer(1);await answer(1)
+  assert(await evaluate('!document.querySelector("#talk").open'))
+ }
+ await call('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:1,mobile:false})
+ await click('#chat');await shot('phone');await click('#bye')
+ await click('#read');assert(await evaluate('document.querySelector("dialog").open'))
+ console.log('All routes, transcript, return to reading OK')
+}).catch(e=>{console.error(e);process.exitCode=1})
